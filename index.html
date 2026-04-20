@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculateur de Tarif Freelance | Tarif Freelance Afrique</title>
+<meta name="description" content="Calculez gratuitement votre tarif freelance idéal en FCFA, Euro ou Dollar. Outil gratuit pour freelancers africains et francophones.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F7F5F0;
+    --surface: #FFFFFF;
+    --border: #E5E2DA;
+    --text: #1A1A18;
+    --text-muted: #6B6B63;
+    --text-hint: #A0A097;
+    --accent: #1B4332;
+    --accent-light: #D8F3DC;
+    --accent-text: #1B4332;
+    --danger: #9B1C1C;
+    --danger-bg: #FEF2F2;
+    --danger-border: #FECACA;
+    --warn: #78350F;
+    --warn-bg: #FFFBEB;
+    --warn-border: #FDE68A;
+    --success: #14532D;
+    --success-bg: #F0FDF4;
+    --success-border: #BBF7D0;
+    --highlight: #1A56DB;
+    --highlight-bg: #EFF6FF;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0 0 4rem;
+  }
+
+  /* Header */
+  .header {
+    background: var(--accent);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo {
+    font-family: 'Sora', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: -0.3px;
+  }
+  .logo span { color: #95D5B2; }
+  .lang-toggle {
+    display: flex;
+    gap: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 3px;
+  }
+  .lang-btn {
+    padding: 5px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: rgba(255,255,255,0.7);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .lang-btn.active {
+    background: #fff;
+    color: var(--accent);
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--accent);
+    padding: 2.5rem 1.5rem 3.5rem;
+    text-align: center;
+  }
+  .hero h1 {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.3;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.5px;
+  }
+  .hero p {
+    font-size: 15px;
+    color: #95D5B2;
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* Main card */
+  .main {
+    max-width: 680px;
+    margin: -1.5rem auto 0;
+    padding: 0 1rem;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .card-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-hint);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 1.25rem;
+  }
+
+  /* Currency */
+  .currency-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+  .currency-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-right: 4px;
+  }
+  .cur-btn {
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--bg);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .cur-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .rate-info {
+    font-size: 11px;
+    color: var(--text-hint);
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  /* Fields */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 480px) { .grid2 { grid-template-columns: 1fr; } }
+
+  .field { margin-bottom: 1rem; }
+  .field:last-child { margin-bottom: 0; }
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .field input {
+    width: 100%;
+    font-size: 15px;
+    font-family: 'DM Sans', sans-serif;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .field input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(27,67,50,0.08);
+  }
+  .field input::placeholder { color: var(--text-hint); }
+
+  /* Button */
+  .calc-btn {
+    width: 100%;
+    padding: 15px;
+    font-family: 'Sora', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+    margin: 0.5rem 0 1rem;
+    transition: opacity 0.15s, transform 0.1s;
+    letter-spacing: 0.01em;
+  }
+  .calc-btn:hover { opacity: 0.92; }
+  .calc-btn:active { transform: scale(0.99); }
+
+  /* Results */
+  .results { display: none; }
+  .results.show { display: block; }
+
+  .alert {
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    border: 1px solid;
+  }
+  .alert.danger { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+  .alert.warning { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+  .alert.success { background: var(--success-bg); color: var(--success); border-color: var(--success-border); }
+
+  /* Result rows */
+  .result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .result-row:first-child { padding-top: 0; }
+  .result-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .result-left { flex: 1; }
+  .result-label {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+  .result-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .result-val {
+    font-family: 'Sora', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    text-align: right;
+  }
+  .result-val.primary {
+    font-size: 24px;
+    color: var(--highlight);
+  }
+  .result-val.danger { color: var(--danger); font-size: 15px; }
+
+  /* Share */
+  .share-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.9;
+    white-space: pre-line;
+    margin-bottom: 12px;
+  }
+  .copy-btn {
+    width: 100%;
+    padding: 11px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .copy-btn:hover { background: var(--bg); }
+  .copy-btn:active { transform: scale(0.98); }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 2rem 1rem 0;
+    font-size: 12px;
+    color: var(--text-hint);
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">Tarif Freelance <span>Afrique</span></div>
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('fr')">FR</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+  </div>
+</header>
+
+<div class="hero">
+  <h1 id="hero-title">Quel tarif dois-je facturer à mes clients ?</h1>
+  <p id="hero-sub">Remplis tes informations et découvre en quelques secondes combien tu dois facturer pour bien vivre de ton activité freelance.</p>
+</div>
+
+<div class="main">
+
+  <div class="card">
+    <div class="currency-row">
+      <span class="currency-label" id="lbl-currency">Je saisis mes montants en :</span>
+      <button class="cur-btn active" onclick="setCurrency('FCFA')">FCFA</button>
+      <button class="cur-btn" onclick="setCurrency('EUR')">EUR</button>
+      <button class="cur-btn" onclick="setCurrency('USD')">USD</button>
+      <span class="rate-info" id="rate-note">1 EUR = 655 FCFA · 1 USD = 606 FCFA</span>
+    </div>
+
+    <div class="card-title" id="lbl-section1">Ce que tu dépenses chaque mois</div>
+    <div class="grid2">
+      <div class="field"><label id="l-loyer">Loyer / logement (FCFA)</label><input type="number" id="loyer" placeholder="0" min="0" oninput="watchInputs()"></div>
+      <div class="field"><label id="l-nourr">Nourriture & courses (FCFA)</label><input type="number" id="nourriture" placeholder="0" min="0" oninput="watchInputs()"></div>
+      <div class="field"><label id="l-trans">Transport (FCFA)</label><input type="number" id="transport" placeholder="0" min="0" oninput="watchInputs()"></div>
+      <div class="field"><label id="l-inet">Internet & téléphone (FCFA)</label><input type="number" id="internet" placeholder="0" min="0" oninput="watchInputs()"></div>
+      <div class="field"><label id="l-out">Outils & logiciels (FCFA)</label><input type="number" id="outils" placeholder="0" min="0" oninput="watchInputs()"></div>
+      <div class="field"><label id="l-aut">Autres dépenses (FCFA)</label><input type="number" id="autres" placeholder="0" min="0" oninput="watchInputs()"></div>
+    </div>
+
+    <br>
+    <div class="card-title" id="lbl-section2">Ce que tu veux gagner</div>
+    <div class="field"><label id="l-obj">Revenu net souhaité par mois (FCFA)</label><input type="number" id="objectif" placeholder="ex: 300 000" min="0" oninput="watchInputs()"></div>
+    <div class="grid2">
+      <div class="field"><label id="l-jours">Jours travaillés par mois</label><input type="number" id="jours" placeholder="ex: 20" min="1" max="30" value="20" oninput="watchInputs()"></div>
+      <div class="field"><label id="l-heures">Heures de travail par jour</label><input type="number" id="heures" placeholder="ex: 6" min="1" max="12" value="6" oninput="watchInputs()"></div>
+    </div>
+    <div class="field"><label id="l-act">Ton tarif horaire actuel — optionnel</label><input type="number" id="tarif_actuel" placeholder="Laisse vide si tu débutes" min="0" oninput="watchInputs()"></div>
+
+    <button class="calc-btn" id="calc-btn" onclick="calculer()">Calculer mon tarif</button>
+  </div>
+
+  <div class="results" id="results">
+    <div id="alert-box"></div>
+
+    <div class="card">
+      <div class="card-title" id="lbl-results-title">Tes tarifs à afficher aux clients</div>
+      <div class="result-row">
+        <div class="result-left">
+          <div class="result-label" id="r-label-heure">Tarif à l'heure</div>
+          <div class="result-desc" id="r-desc-heure">Le prix pour chaque heure de travail que tu effectues</div>
+        </div>
+        <div class="result-val primary" id="r-heure">—</div>
+      </div>
+      <div class="result-row">
+        <div class="result-left">
+          <div class="result-label" id="r-label-jour">Tarif à la journée</div>
+          <div class="result-desc" id="r-desc-jour">Si un client te demande de travailler une journée entière pour lui</div>
+        </div>
+        <div class="result-val" id="r-jour">—</div>
+      </div>
+      <div class="result-row">
+        <div class="result-left">
+          <div class="result-label" id="r-label-projet">Tarif pour un projet (1 semaine)</div>
+          <div class="result-desc" id="r-desc-projet">Prix de départ pour un projet complet — ex: créer un logo, rédiger des articles, concevoir un site</div>
+        </div>
+        <div class="result-val" id="r-projet">—</div>
+      </div>
+      <div class="result-row">
+        <div class="result-left">
+          <div class="result-label" id="r-label-min">Prix minimum absolu / heure</div>
+          <div class="result-desc" id="r-desc-min">Ne descends jamais en dessous — sinon tu travailles sans gagner d'argent</div>
+        </div>
+        <div class="result-val danger" id="r-min">—</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" id="lbl-share-title">Message prêt à envoyer à un client</div>
+      <div class="share-card" id="share-card"></div>
+      <button class="copy-btn" id="copy-btn" onclick="copyTarif()">Copier ce message</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer" id="footer-text">
+  Tarif Freelance Afrique · Outil gratuit pour les freelancers francophones<br>
+  Les tarifs sont calculés à titre indicatif. Taux de change indicatifs : 1 EUR = 655 FCFA · 1 USD = 606 FCFA
+</div>
+
+<script>
+const RATES = { FCFA: 1, EUR: 655, USD: 606 };
+const SYMBOLS = { FCFA: 'FCFA', EUR: '€', USD: '$' };
+let currency = 'FCFA';
+let lang = 'fr';
+let resultsVisible = false;
+
+const T = {
+  fr: {
+    heroTitle: 'Quel tarif dois-je facturer à mes clients ?',
+    heroSub: 'Remplis tes informations et découvre en quelques secondes combien tu dois facturer pour bien vivre de ton activité freelance.',
+    lblCurrency: 'Je saisis mes montants en :',
+    section1: 'Ce que tu dépenses chaque mois',
+    section2: 'Ce que tu veux gagner',
+    loyer: 'Loyer / logement',
+    nourr: 'Nourriture & courses',
+    trans: 'Transport',
+    inet: 'Internet & téléphone',
+    out: 'Outils & logiciels',
+    aut: 'Autres dépenses',
+    obj: 'Revenu net souhaité par mois',
+    jours: 'Jours travaillés par mois',
+    heures: 'Heures de travail par jour',
+    act: 'Ton tarif horaire actuel — optionnel',
+    actPlaceholder: 'Laisse vide si tu débutes',
+    calcBtn: 'Calculer mon tarif',
+    resultsTitle: 'Tes tarifs à afficher aux clients',
+    labelHeure: "Tarif à l'heure",
+    descHeure: 'Le prix pour chaque heure de travail que tu effectues',
+    labelJour: 'Tarif à la journée',
+    descJour: 'Si un client te demande de travailler une journée entière pour lui',
+    labelProjet: 'Tarif pour un projet (1 semaine)',
+    descProjet: 'Prix de départ pour un projet complet — ex: créer un logo, rédiger des articles, concevoir un site',
+    labelMin: 'Prix minimum absolu / heure',
+    descMin: "Ne descends jamais en dessous — sinon tu travailles sans gagner d'argent",
+    shareTitle: 'Message prêt à envoyer à un client',
+    copyBtn: 'Copier ce message',
+    copiedBtn: 'Copié !',
+    alertEmpty: 'Remplis au moins tes dépenses ou ton objectif de revenu pour obtenir un résultat.',
+    alertDanger: (t) => `Ton tarif actuel (${t}/h) est trop bas. Chaque heure travaillée te fait perdre de l'argent. Tu dois augmenter ton prix dès maintenant.`,
+    alertWarn: "Ton tarif actuel couvre tes dépenses, mais il est un peu juste. Tu peux l'augmenter progressivement pour avoir une vraie marge de sécurité.",
+    alertOk: 'Ton tarif actuel est bien positionné. Tu couvres tes dépenses et tu as une marge de sécurité. Continue ainsi.',
+    alertCalc: 'Voici tes tarifs. Le tarif à l\'heure inclut une marge de sécurité de 30% pour les mois où tu as moins de clients.',
+    shareMsg: (h, j, p) => `Bonjour,\n\nVoici mes tarifs pour mes services freelance :\n\n— À l'heure : ${h}\n— À la journée : ${j}\n— Par projet (à partir de) : ${p}\n\nN'hésitez pas à me contacter pour discuter de votre projet.`,
+    rateNote: '1 EUR = 655 FCFA · 1 USD = 606 FCFA',
+    rateNoteEUR: '1 EUR ≈ 655 FCFA · Taux indicatif',
+    rateNoteUSD: '1 USD ≈ 606 FCFA · Taux indicatif',
+    footer: 'Tarif Freelance Afrique · Outil gratuit pour les freelancers francophones<br>Les tarifs sont calculés à titre indicatif. Taux de change indicatifs : 1 EUR = 655 FCFA · 1 USD = 606 FCFA'
+  },
+  en: {
+    heroTitle: 'What rate should I charge my clients?',
+    heroSub: 'Fill in your details and find out in seconds how much you should charge to make a living as a freelancer.',
+    lblCurrency: 'I enter my amounts in:',
+    section1: 'Your monthly expenses',
+    section2: 'Your income goal',
+    loyer: 'Rent / housing',
+    nourr: 'Food & groceries',
+    trans: 'Transport',
+    inet: 'Internet & phone',
+    out: 'Tools & software',
+    aut: 'Other expenses',
+    obj: 'Desired net income per month',
+    jours: 'Working days per month',
+    heures: 'Working hours per day',
+    act: 'Your current hourly rate — optional',
+    actPlaceholder: 'Leave empty if you are just starting',
+    calcBtn: 'Calculate my rate',
+    resultsTitle: 'Your rates to show clients',
+    labelHeure: 'Hourly rate',
+    descHeure: 'The price for each hour of work you perform',
+    labelJour: 'Daily rate',
+    descJour: 'If a client asks you to work a full day for them',
+    labelProjet: 'Project rate (1 week)',
+    descProjet: 'Starting price for a full project — e.g. creating a logo, writing articles, building a website',
+    labelMin: 'Absolute minimum rate / hour',
+    descMin: 'Never go below this — otherwise you are working for free',
+    shareTitle: 'Message ready to send to a client',
+    copyBtn: 'Copy this message',
+    copiedBtn: 'Copied!',
+    alertEmpty: 'Please fill in at least your expenses or your income goal to get a result.',
+    alertDanger: (t) => `Your current rate (${t}/h) is too low. Every hour you work costs you money. You need to raise your price now.`,
+    alertWarn: 'Your current rate covers your expenses, but it is a bit tight. You can gradually increase it to build a real safety margin.',
+    alertOk: 'Your current rate is well positioned. You cover your expenses and have a safety margin. Keep it up.',
+    alertCalc: 'Here are your rates. The hourly rate includes a 30% safety margin for slower months.',
+    shareMsg: (h, j, p) => `Hello,\n\nHere are my rates for my freelance services:\n\n— Per hour: ${h}\n— Per day: ${j}\n— Per project (starting from): ${p}\n\nFeel free to contact me to discuss your project.`,
+    rateNote: '1 EUR = 655 FCFA · 1 USD = 606 FCFA',
+    rateNoteEUR: '1 EUR ≈ 655 FCFA · Indicative rate',
+    rateNoteUSD: '1 USD ≈ 606 FCFA · Indicative rate',
+    footer: 'Tarif Freelance Afrique · Free tool for francophone freelancers<br>Rates are calculated for guidance only. Indicative exchange rates: 1 EUR = 655 FCFA · 1 USD = 606 FCFA'
+  }
+};
+
+function t(key, ...args) {
+  const val = T[lang][key];
+  return typeof val === 'function' ? val(...args) : val;
+}
+
+function setLang(l) {
+  lang = l;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent.trim() === l.toUpperCase()));
+  applyLang();
+  hideResults();
+}
+
+function applyLang() {
+  const sym = SYMBOLS[currency];
+  document.getElementById('hero-title').textContent = t('heroTitle');
+  document.getElementById('hero-sub').textContent = t('heroSub');
+  document.getElementById('lbl-currency').textContent = t('lblCurrency');
+  document.getElementById('lbl-section1').textContent = t('section1');
+  document.getElementById('lbl-section2').textContent = t('section2');
+  document.getElementById('l-loyer').textContent = t('loyer') + ' (' + sym + ')';
+  document.getElementById('l-nourr').textContent = t('nourr') + ' (' + sym + ')';
+  document.getElementById('l-trans').textContent = t('trans') + ' (' + sym + ')';
+  document.getElementById('l-inet').textContent = t('inet') + ' (' + sym + ')';
+  document.getElementById('l-out').textContent = t('out') + ' (' + sym + ')';
+  document.getElementById('l-aut').textContent = t('aut') + ' (' + sym + ')';
+  document.getElementById('l-obj').textContent = t('obj') + ' (' + sym + ')';
+  document.getElementById('l-jours').textContent = t('jours');
+  document.getElementById('l-heures').textContent = t('heures');
+  document.getElementById('l-act').textContent = t('act');
+  document.getElementById('tarif_actuel').placeholder = t('actPlaceholder');
+  document.getElementById('calc-btn').textContent = t('calcBtn');
+  document.getElementById('lbl-results-title').textContent = t('resultsTitle');
+  document.getElementById('r-label-heure').textContent = t('labelHeure');
+  document.getElementById('r-desc-heure').textContent = t('descHeure');
+  document.getElementById('r-label-jour').textContent = t('labelJour');
+  document.getElementById('r-desc-jour').textContent = t('descJour');
+  document.getElementById('r-label-projet').textContent = t('labelProjet');
+  document.getElementById('r-desc-projet').textContent = t('descProjet');
+  document.getElementById('r-label-min').textContent = t('labelMin');
+  document.getElementById('r-desc-min').textContent = t('descMin');
+  document.getElementById('lbl-share-title').textContent = t('shareTitle');
+  document.getElementById('copy-btn').textContent = t('copyBtn');
+  document.getElementById('footer-text').innerHTML = t('footer');
+  updateRateNote();
+}
+
+function setCurrency(c) {
+  currency = c;
+  document.querySelectorAll('.cur-btn').forEach(b => b.classList.toggle('active', b.textContent.trim() === c));
+  applyLang();
+  hideResults();
+}
+
+function updateRateNote() {
+  const rn = document.getElementById('rate-note');
+  if (currency === 'FCFA') rn.textContent = t('rateNote');
+  else if (currency === 'EUR') rn.textContent = t('rateNoteEUR');
+  else rn.textContent = t('rateNoteUSD');
+}
+
+function getVal(id) { return parseFloat(document.getElementById(id).value) || 0; }
+function toFCFA(val) { return val * RATES[currency]; }
+function fmt(fcfa) {
+  const v = fcfa / RATES[currency];
+  if (currency === 'FCFA') return Math.round(v).toLocaleString('fr-FR') + ' FCFA';
+  return SYMBOLS[currency] + ' ' + v.toFixed(2);
+}
+
+function allFieldsEmpty() {
+  return ['loyer','nourriture','transport','internet','outils','autres','objectif','tarif_actuel'].every(id => document.getElementById(id).value === '');
+}
+
+function watchInputs() {
+  if (resultsVisible && allFieldsEmpty()) hideResults();
+}
+
+function hideResults() {
+  document.getElementById('results').classList.remove('show');
+  resultsVisible = false;
+}
+
+function calculer() {
+  const chargesFCFA = toFCFA(getVal('loyer') + getVal('nourriture') + getVal('transport') + getVal('internet') + getVal('outils') + getVal('autres'));
+  const objectifFCFA = toFCFA(getVal('objectif'));
+  const jours = getVal('jours') || 20;
+  const heures = getVal('heures') || 6;
+  const tarifActuelFCFA = toFCFA(getVal('tarif_actuel'));
+
+  if (objectifFCFA === 0 && chargesFCFA === 0) {
+    document.getElementById('alert-box').innerHTML = `<div class="alert warning">${t('alertEmpty')}</div>`;
+    document.getElementById('results').classList.add('show');
+    resultsVisible = true;
+    return;
+  }
+
+  const totalFCFA = chargesFCFA + objectifFCFA;
+  const heuresMois = jours * heures;
+  const tarifMinFCFA = totalFCFA / heuresMois;
+  const tarifRecoFCFA = tarifMinFCFA * 1.3;
+  const tarifJourFCFA = tarifRecoFCFA * heures;
+  const tarifProjetFCFA = tarifJourFCFA * 5;
+
+  document.getElementById('r-heure').textContent = fmt(tarifRecoFCFA);
+  document.getElementById('r-jour').textContent = fmt(tarifJourFCFA);
+  document.getElementById('r-projet').textContent = fmt(tarifProjetFCFA);
+  document.getElementById('r-min').textContent = fmt(tarifMinFCFA);
+
+  let alertHtml = '';
+  if (tarifActuelFCFA > 0) {
+    if (tarifActuelFCFA < tarifMinFCFA) {
+      alertHtml = `<div class="alert danger">${t('alertDanger', fmt(tarifActuelFCFA))}</div>`;
+    } else if (tarifActuelFCFA < tarifRecoFCFA) {
+      alertHtml = `<div class="alert warning">${t('alertWarn')}</div>`;
+    } else {
+      alertHtml = `<div class="alert success">${t('alertOk')}</div>`;
+    }
+  } else {
+    alertHtml = `<div class="alert success">${t('alertCalc')}</div>`;
+  }
+  document.getElementById('alert-box').innerHTML = alertHtml;
+  document.getElementById('share-card').textContent = t('shareMsg', fmt(tarifRecoFCFA), fmt(tarifJourFCFA), fmt(tarifProjetFCFA));
+  document.getElementById('results').classList.add('show');
+  resultsVisible = true;
+}
+
+function copyTarif() {
+  const text = document.getElementById('share-card').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copy-btn');
+    btn.textContent = t('copiedBtn');
+    setTimeout(() => btn.textContent = t('copyBtn'), 2000);
+  });
+}
+</script>
+</body>
+</html>
